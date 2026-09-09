@@ -55,3 +55,10 @@ vim.keymap.set("n", "<leader><leader>", "<cmd>so<CR>")
 
 vim.keymap.set({"n", "v"}, ":secretsshow", ":CloakDisable")
 vim.keymap.set({"n", "v"}, ":secretshide", ":CloakEnable")
+
+vim.keymap.set(
+  "n",
+  "<leader>ch",
+  require("buckleup.custom.hsl").replaceHexWithHSL,
+  { desc = "Convert hex to HSL" }
+)
