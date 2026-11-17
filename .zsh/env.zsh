@@ -146,16 +146,16 @@ node() { _lazy_load_nvm; node "$@"; }
 npm()  { _lazy_load_nvm; npm  "$@"; }
 npx()  { _lazy_load_nvm; npx  "$@"; }
 nvm()  { _lazy_load_nvm; nvm  "$@"; }
-
-autoload -Uz add-zsh-hook
-
-_nvm_chpwd() {
-  # only if nvm is already loaded
-  typeset -f nvm >/dev/null || return
-  [[ -f .nvmrc ]] && nvm use --silent >/dev/null
-}
-
-add-zsh-hook chpwd _nvm_chpwd
+#
+# autoload -Uz add-zsh-hook
+#
+# _nvm_chpwd() {
+#   # only if nvm is already loaded
+#   typeset -f nvm >/dev/null || return
+#   [[ -f .nvmrc ]] && nvm use --silent >/dev/null
+# }
+#
+# add-zsh-hook chpwd _nvm_chpwd
 
 # TFSWITCH (terraform version manager)
 export TF_PRODUCT=opentofu
