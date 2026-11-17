@@ -182,5 +182,35 @@ validateYaml() {
     python3 -c 'import yaml,sys;yaml.safe_load(sys.stdin)' < $1
 }
 
-alias excal-up='podman run --rm -dit --name excalidraw -p 8990:80 excalidraw/excalidraw:latest'
+alias excal-up='podman run --rm -dit --name excalidraw -p 8990:80 excalidraw/excalidraw:latest && printf "127.0.0.1:8990\n"'
+
+excal-down() {
+    local -a containers
+    containers=(${(f)"$(podman ps --filter name=excalidraw --format '{{.Names}}')"})
+    if (( ${#containers[@]} == 0 )); then
+        print "No mermaid containers running."
+        return 0
+    fi
+    local c
+    for c in $containers; do
+        print "Stopping $c..."
+        podman stop $c
+    done
+}
+
+alias mermaid-up='podman run --rm -dit --name mermaid --publish 8991:8080 ghcr.io/mermaid-js/mermaid-live-editor && printf "127.0.0.1:8991\n"'
+# Stop any running mermaid containers (exact name, or podman-suffixed like mermaid-abc123).
+mermaid-down() {
+    local -a containers
+    containers=(${(f)"$(podman ps --filter name=mermaid --format '{{.Names}}')"})
+    if (( ${#containers[@]} == 0 )); then
+        print "No mermaid containers running."
+        return 0
+    fi
+    local c
+    for c in $containers; do
+        print "Stopping $c..."
+        podman stop $c
+    done
+}
 
