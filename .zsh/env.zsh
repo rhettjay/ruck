@@ -57,9 +57,15 @@ fi
 # # Try starship
 # eval "$(starship init zsh)"
 
-# Tried oh-my-posh (it was pretty slow)
+# oh-my-posh — theme config lives in ruck-work (private: work kubectl context aliases)
 if [[ $TERM_PROGRAM != "Apple Terminal" ]]; then
-  eval "$(oh-my-posh init zsh --config '~/.zsh/oh-my-posh.omp.json')"
+  _omp_config="$HOME/ruck-work/zsh/oh-my-posh.omp.json"
+  if [[ -f $_omp_config ]]; then
+    eval "$(oh-my-posh init zsh --config "$_omp_config")"
+  else
+    eval "$(oh-my-posh init zsh)"
+  fi
+  unset _omp_config
 fi
 
 # Autosuggestions in terminal
