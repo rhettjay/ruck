@@ -17,6 +17,7 @@ fi
 source "$ZDOTDIR/opt.zsh"
 source "$ZDOTDIR/env.zsh"
 source "$ZDOTDIR/aliases.zsh"
-source "$ZDOTDIR/work.zsh"
+# Work env (aliases, oc contexts) lives in private ruck-work
+[[ -f "$HOME/ruck-work/zsh/work.zsh" ]] && source "$HOME/ruck-work/zsh/work.zsh"
 
 # zprof

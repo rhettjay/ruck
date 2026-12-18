@@ -76,7 +76,7 @@ _comp_options+=(globdots)
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#69cfd2,bold,underline"
 
 # Fast syntax highlightjng
-source ~/buckleup/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+source "$HOMEBREW_PREFIX/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
 
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
@@ -102,7 +102,7 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
 # Python 3.11
 # The original version is saved in .zprofile.pysave
-export PATH="/Library/Frameworks/Python.framework/Versions/3.11/bin:${PATH}"
+# python: brew python@3.11 (python.org framework PATH removed 2026-12-18)
 
 # Go path
 export GOPATH="/Users/rbulkley/go"
