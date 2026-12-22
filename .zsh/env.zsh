@@ -77,6 +77,9 @@ source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 # autocomplete hidden files
 _comp_options+=(globdots)
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#69cfd2,bold,underline"
+# suggest from history first, then fall back to tab-completion matches —
+# crucial on a fresh machine where history is still thin
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # Fast syntax highlightjng
 source "$HOMEBREW_PREFIX/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
