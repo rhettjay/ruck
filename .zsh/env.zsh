@@ -1,7 +1,7 @@
 # XDG (Cross Desktop Group) Environment
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$XDG_CONFIG_HOME/cache"
-export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # +-------------------------------------------------------------------------+
 # | zle options https://zsh.sourceforge.io/Doc/Release/Options.html#Options |
@@ -133,7 +133,7 @@ export GPG_TTY=$(tty)
 
 # Rust
 # Add .bin .cargo/bin /bin and wabt/build to bin
-export PATH="$PATH:$HOME/.bin:$HOME/.cargo/bin:$HOME/bin:$HOME/sandbox/web-assembly-crt/wabt/build:$HOME/.cargo/env"
+export PATH="$PATH:$HOME/.bin:$HOME/.cargo/bin:$HOME/sandbox/web-assembly-crt/wabt/build:$HOME/.cargo/env"
 
 # WASM HOME
 # export WASMTIME_HOME="$XDG_CONFIG_HOME/.wasmtime"
