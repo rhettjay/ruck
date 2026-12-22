@@ -46,8 +46,10 @@ esac
 
 export PATH="$HOMEBREW_PREFIX/bin:$PATH"
 
-export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
-export PATH="$JAVA_HOME/bin:$PATH"
+if /usr/libexec/java_home -v 21 >/dev/null 2>&1; then
+  export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+  export PATH="$JAVA_HOME/bin:$PATH"
+fi
 
 if [[ -x "$HOMEBREW_PREFIX/bin/brew" && -z "$HOMEBREW_SHELLENV_DONE" ]]; then
   export HOMEBREW_SHELLENV_DONE=1
@@ -58,7 +60,8 @@ fi
 # eval "$(starship init zsh)"
 
 # oh-my-posh — theme config lives in ruck-work (private: work kubectl context aliases)
-if [[ $TERM_PROGRAM != "Apple Terminal" ]]; then
+# skipped when oh-my-posh isn't installed
+if command -v oh-my-posh >/dev/null 2>&1 && [[ $TERM_PROGRAM != "Apple Terminal" ]]; then
   _omp_config="$HOME/ruck-work/zsh/oh-my-posh.omp.json"
   if [[ -f $_omp_config ]]; then
     eval "$(oh-my-posh init zsh --config "$_omp_config")"
@@ -88,7 +91,7 @@ source <(kubectl completion zsh)
 source <(oc completion zsh)
 
 # yq autocomplete
-source <(yq shell-completion zsh)
+command -v yq >/dev/null 2>&1 && source <(yq shell-completion zsh)
 
 # codex autocomplete
 source <(codex completion zsh)

@@ -1,0 +1,3 @@
+# Global git ignores (core.excludesfile)
+.DS_Store
+**/.DS_Store

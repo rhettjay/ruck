@@ -17,3 +17,5 @@ AppSupport
 work-aliases.zsh
 work.zsh
 skills
+# gh auth state is machine-local (token lives in the keyring); never stow over it
+.config/gh

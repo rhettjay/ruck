@@ -1,0 +1,7 @@
+# Personal identity — included for repos under ~/Documents/personal/
+[user]
+	name = Rhett Bulkley
+	email = jay.bulk@tuta.io
+	signingkey = C14C842007A46480
+[commit]
+	gpgsign = true

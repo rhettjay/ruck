@@ -1,19 +1,22 @@
 [user]
-	email = jay.bulk@tuta.io
 	name = Rhett Bulkley
-	signingkey = C14C842007A46480
+	email = rbulkley@byu.edu
+	signingkey = D396678D78F6E0E3
+	useConfigOnly = true
 [commit]
 	gpgsign = true
+[tag]
+	gpgSign = true
 [init]
 	defaultBranch = main
 [merge]
 	tool = nvim
 	conflictstyle = diff3
 [mergetool "nvim"]
-	cmd = nvim -f -c \"Gdiff\" \"$MERGED\"
+	cmd = nvim -f -c "Gdiff" "$MERGED"
 [core]
-	editor = nvim
-	excludesfile = /Users/jaybulk/.config/.gitignore_global
+	editor = nvim --noplugin
+	excludesfile = ~/.config/.gitignore_global
 	pager = delta
 [filter "lfs"]
 	process = git-lfs filter-process
@@ -22,39 +25,46 @@
 	smudge = git-lfs smudge -- %f
 [delta]
 	line-numbers = true
-	syntax-theme = gruvbox
-	side-by-side = false
+	syntax-theme = gruvbox-dark
 	navigate = true
 	light = false
+	hyperlinks = true
 [interactive]
 	diffFilter = delta --color-only
 [color]
 	ui = true
 [alias]
-  lg = log --color --graph --pretty=format:'%Cred%h %Cgreen%cr %Cblue%an%C(yellow) %D%Creset %s' --abbrev-commit --all
-  farse = force --force-with-lease
-  co = checkout
-  branch = switch
-  br = switch
-  ct = commit
-  st = status
-  sta = status
-  stat = status
-  rev-pasre = rev-parse
-  rev-pares = rev-parse
-  rev-prase = rev-parse
-  rt = rev-parse --top-level
-  fault = blame -w -C -C -C -L
-  swc = switch -c
-  swi = switch
+	lg = log --color --graph --pretty=format:'%Cred%h %Cgreen%cr %Cblue%an%C(yellow) %D%Creset %s' --abbrev-commit --all --date=short
+	mostchanged = log --format=format: --name-only --since="1 year ago" | sort | uniq -c | sort -nr | head -20
+	whomade = shortlog -sn --no-merges
+	bugcluster = log -i -E --grep="fix|bug|broken" --name-only --format='' | sort | uniq -c | sort -nr | head -20
+	velocity = log --format='%ad' --date=format:'%Y-%m' | sort | uniq -c
+	firefight = log --oneline --since="1 year ago" | grep -iE 'revert|hotfix|emergency|rollback'
+	farse = push --force-with-lease
+	co = checkout
+	branch = switch
+	br = switch
+	ct = commit
+	st = status
+	sta = status
+	stat = status
+	rev-pasre = rev-parse
+	rev-pares = rev-parse
+	rev-prase = rev-parse
+	rt = rev-parse --top-level
+	fault = blame -w -C -C -C -L
+	swi = switch
+	swc = switch -c
+[difftool]
+	prompt = false
+[pager]
+	difftool = true
 [diff]
-    colorMoved = default
-[includeIf "gitdir:~/work/"]
-    path = ~/work/.gitconfig
-[includeIf "gitdir:~/dev/"]
-    path = ~/dev/.gitconfig
-[includeIf "gitdir:~/oss/"]
-    path = ~/oss/.gitconfig
+	colorMoved = default
+# Identity override: repos under ~/Documents/personal/ commit as the personal
+# (tuta.io) identity; everything else uses the default BYU identity above.
+[includeIf "gitdir:~/Documents/personal/"]
+	path = ~/.config/git/personal.gitconfig
 [rerere]
 	enabled = true
 [column]
@@ -62,5 +72,13 @@
 [branch]
 	sort = -committerdate
 [maintenance]
-    auto = false
-    strategy = incremental
+	auto = false
+	strategy = incremental
+[credential "https://github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[pull]
+	rebase = true

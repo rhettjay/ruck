@@ -1,0 +1,5 @@
+# Stow ignores — machine-local files that must never be clobbered by stow.
+# NOTE: patterns are Perl regexes, matched per path component.
+# gh auth state (token lives in the keyring) is created by `gh auth login`.
+\.config/gh
+\.DS_Store
