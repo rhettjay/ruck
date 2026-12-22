@@ -1,12 +1,19 @@
 #!/usr/bin/env bash
 
-# ~/.macos — https://mths.be/macos
+# ~/.macos — macOS system defaults (fork of https://mths.be/macos)
 # Modified by Rhett Bulkley
-# Run without downloading:
-# curl https://raw.githubusercontent.com/rhettjay/rhettjay/main/.macos | bash
+#
+# Run AFTER install-ruck.sh has stowed dotfiles and shipped bins:
+#   ~/.macos
+#
+# This file ONLY sets system `defaults`. Machine bootstrap (brew, SSH keys,
+# cloning ruck, symlinks) lives in ruck/.local/bin/install-ruck.sh — never add
+# bootstrap steps here; they fight stow and would clobber migrated state
+# (an older revision of this script overwrote ~/.ssh/config!).
 
 # Prevent unintended overrides to system preference changes
-osascript -e 'tell application "System Preferences" to quit'
+# (renamed System Settings in macOS 13+; tolerate older names)
+osascript -e 'tell application "System Settings" to quit' 2>/dev/null || true
 
 # Ask for the administrator password upfront
 sudo -v
@@ -14,56 +21,7 @@ sudo -v
 # Keep-alive: update existing `sudo` time stamp until `.macos` has finished
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
-###############################################################################
-# Rhett's Customizations                                                       #
-###############################################################################
-
-echo "Hello $(whoami)! Let's get you set up."
-
-echo "mkdir -p ${HOME}/code"
-mkdir -p "${HOME}/code"
-
-echo "installing homebrew"
-# install homebrew https://brew.sh
-/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-
-echo "brew installing stuff"
-# hub: a github-specific version of git
-# ripgrep: rg is faster than alternatives
-# tree: really handy for listing out directories in text
-# bat: A cat(1) clone with syntax highlighting and Git integration.
-# delta: A fantastic diff tool
-# switchaudio-osx: allows me to switch the audio device via the command line
-# pgcli: postgres CLI
-brew install git hub ripgrep tree bat delta
-
-echo "Generating an RSA token for GitHub"
-mkdir -p ~/.ssh
-touch ~/.ssh/config
-ssh-keygen -t rsa -b 4096 -C "me+github@rhettjay.git"
-echo "Host *\n AddKeysToAgent yes\n UseKeychain yes\n IdentityFile ~/.ssh/id_rsa" | tee ~/.ssh/config
-eval "$(ssh-agent -s)"
-echo "run 'pbcopy < ~/.ssh/id_rsa.pub' and paste that into GitHub"
-
-echo "cloning ruck"
-git clone git@github.com:rhettjay/ruck.git "${HOME}/ruck"
-ln -s "${HOME}/ruck/.zshrc" "${HOME}/.zshrc"
-ln -s "${HOME}/ruck/.zsh" "${HOME}/.zsh"
-ln -s "${HOME}/ruck/.gitignore_global" "${HOME}/.gitignore_global"
-ln -s "${HOME}/ruck/.gitignore" "${HOME}/.gitignore_global"
-ln -s "${HOME}/ruck/.gitconfig" "${HOME}/.gitconfig"
-ln -s "${HOME}/ruck/.zs" "${HOME}/bin"
-ln -s "${HOME}/ruck/.config/.vimrc" "${HOME}/.vimrc"
-ln -s "${HOME}/ruck/.config/.vimrc-parts" "${HOME}/.vimrc-parts"
-ln -s "${HOME}/ruck/.config/.ripgreprc" "${HOME}/.ripgreprc"
-
-# get bat and delta all configured
-mkdir -p "${HOME}/.config/bat/themes"
-ln -s "${HOME}/ruck/.config/bat/config" "${HOME}/.config/bat/config"
-git clone https://github.com/batpigandme/night-owlish "${HOME}/.config/bat/themes/night-owlish"
-bat cache --build
-
-echo "making system modifications:"
+echo "applying system defaults:"
 
 ###############################################################################
 # General UI/UX                                                               #
@@ -761,13 +719,7 @@ for app in "Activity Monitor" \
 done
 echo "Done. Note that some of these changes require a logout/restart to take effect."
 
-
-printf "TODO:\n\
-install: \n\
-  battery indicator (App Store) \n\
-\n\
-Restart Terminal.app\n\
-copy git config from your backup/re-login \n\
-copy .npmrc from your backup/re-login \n\
-login to literally everything \n\
-"
+# Marker so install-ruck.sh knows this machine's defaults are applied and
+# stops prompting. Delete it to re-run the defaults on demand.
+mkdir -p "$HOME/.local/state/ruck"
+touch "$HOME/.local/state/ruck/macos-defaults-applied"

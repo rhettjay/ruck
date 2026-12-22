@@ -10,18 +10,13 @@ Feel free to browse through and use pieces as you see fit.
 
 ## How to use it
 ```bash
-# Clone the repo
-git clone https://github.com/rhettjay/ruck.git
-# or
-gh repo clone rhettjay/ruck
+# One-shot bootstrap on a fresh Mac: stows dotfiles into ~, ships scripts to
+# ~/.local/bin, and offers to apply macOS defaults. Idempotent — re-run after
+# `gh auth login` or `git pull` to pick up ruck-work and repo changes.
+git clone https://github.com/rhettjay/ruck.git ~/ruck && ~/ruck/.local/bin/install-ruck.sh
 
-# Define an XDG_CONFIG_HOME
-export XDG_CONFIG_HOME=$HOME/dotfiles
-
-# Copy everything over or source it in
-source ~/$XDG_CONFIG_HOME/.zsh
-# or use symlinks
-ln -s ~/$XDG_CONFIG_HOME/ ./ruck
+# Manual follow-ups (install-ruck.sh prints what's left): gh auth login,
+# brew bundle, secrets/escrow restore, and ~/.macos if you skipped the prompt.
 ```
 
 ## Got an idea?
@@ -30,7 +25,6 @@ PRs welcome
 ### TODO
 - [ ] Add nix configuration
 - [ ] [Custom CLI Utilities --> scripts](./scripts) # Need to abstract them for more public consumption
-- [ ] Fix install utilities (using GNU stow or another similar utility). Right now I'm just setting up symlinks (`ln -s ./ruck .config/thing`)
 - [ ] Fix bat config colorscheme
 - [ ] Fix Neovim number column highlighting# Installation
 - [ ] Retrofit zsh plugin manager
